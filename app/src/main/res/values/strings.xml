@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">电车里程</string>
+    <string name="notification_channel_name">续航提醒</string>
+    <string name="notification_channel_desc">满电续航即将用尽时提醒</string>
+</resources>
