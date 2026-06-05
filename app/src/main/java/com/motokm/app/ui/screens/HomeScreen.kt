@@ -25,8 +25,8 @@ import androidx.compose.material.icons.filled.ExpandMore
 import androidx.compose.material.icons.filled.PhotoCamera
 import androidx.compose.material.icons.filled.Settings
 import androidx.compose.material3.Button
-import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Card
+import androidx.compose.material3.FilledTonalButton
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.DropdownMenu
@@ -47,6 +47,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.StrokeCap
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import com.motokm.app.data.VehicleEntity
 import com.motokm.app.domain.VehicleStats
@@ -149,6 +150,8 @@ fun HomeScreen(
                 },
                 onFullCharge = { showFullChargeDialog = true },
             )
+
+            Spacer(Modifier.weight(1f))
         }
     }
 
@@ -311,17 +314,9 @@ private fun CompactStatsCard(
     stats: VehicleStats,
     onSettingsClick: () -> Unit,
 ) {
-    val remaining = stats.remainingRangeKm
-    val remainingText = when {
-        remaining < 0 -> "已超出 ${formatKm(-remaining)} 公里"
-        else -> "${formatKm(remaining)} 公里"
-    }
-
     OutlinedCard(modifier = Modifier.fillMaxWidth()) {
         Column(Modifier.padding(12.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
             StatsRow(label = "累计总里程", value = "${formatKm(vehicle.totalMileageKm)} km")
-            StatsRow(label = "本周期已行驶", value = "${formatKm(stats.drivenSinceChargeKm)} km")
-            StatsRow(label = "剩余续航", value = remainingText)
             Row(
                 modifier = Modifier.fillMaxWidth(),
                 verticalAlignment = Alignment.CenterVertically,
@@ -380,7 +375,12 @@ private fun QuickActionsGrid(
         ) {
             Icon(Icons.Default.AutoAwesome, contentDescription = null)
             Spacer(Modifier.width(6.dp))
-            Text("更新总里程")
+            Text(
+                "里程更新",
+                modifier = Modifier.width(100.dp),
+                maxLines = 1,
+                overflow = TextOverflow.Clip,
+            )
         }
         OutlinedButton(
             onClick = onPhoto,
@@ -390,21 +390,27 @@ private fun QuickActionsGrid(
         ) {
             Icon(Icons.Default.PhotoCamera, contentDescription = null)
             Spacer(Modifier.width(6.dp))
-            Text("照片识别")
+            Text(
+                "图片识别",
+                modifier = Modifier.width(100.dp),
+                maxLines = 1,
+                overflow = TextOverflow.Clip,
+            )
         }
-        Button(
+        FilledTonalButton(
             onClick = onFullCharge,
             modifier = Modifier
                 .fillMaxWidth()
                 .height(56.dp),
-            colors = ButtonDefaults.buttonColors(
-                containerColor = MaterialTheme.colorScheme.primaryContainer,
-                contentColor = MaterialTheme.colorScheme.onPrimaryContainer,
-            ),
         ) {
             Icon(Icons.Default.BatteryChargingFull, contentDescription = null)
             Spacer(Modifier.width(6.dp))
-            Text("记录充满电")
+            Text(
+                "充满电啦",
+                modifier = Modifier.width(100.dp),
+                maxLines = 1,
+                overflow = TextOverflow.Clip,
+            )
         }
     }
 }
